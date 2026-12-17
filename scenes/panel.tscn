@@ -1,19 +1,185 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
+[ext_resource type="Theme" path="res://assets/ui/phone_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/status_strip.gd" id="3_strip"]
+[ext_resource type="Script" path="res://scripts/safe_guides.gd" id="4_guides"]
+[ext_resource type="Script" path="res://scripts/veil.gd" id="5_veil"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.2, 0.16, 0.31, 1)
+border_width_left = 14
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="Style_card"]
+bg_color = Color(0.165, 0.13, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.678, 0.255, 0.871, 0.55)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="Style_pill"]
+bg_color = Color(0.93, 0.9, 1, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_veil"]
+bg_color = Color(0.137, 0.11, 0.216, 0.82)
 
 [node name="Follow" type="Node2D"]
 script = ExtResource("1_follow")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+position = Vector2(540, 960)
 
 [node name="Field" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1080, 0, 1080, 1920, 0, 1920)
-color = Color(0.1, 0.16, 0.14, 1)
+color = Color(0.1, 0.13, 0.16, 1)
+vertex_colors = PackedColorArray(0.11, 0.18, 0.22, 1, 0.11, 0.18, 0.22, 1, 0.07, 0.1, 0.14, 1, 0.07, 0.1, 0.14, 1)
 
-[node name="ClearPanel" type="ColorRect" parent="."]
-offset_left = 48
-offset_top = 48
-offset_right = 1032
-offset_bottom = 400
-color = Color(0.2, 0.55, 0.35, 1)
+[node name="SafeGuides" type="Node2D" parent="."]
+script = ExtResource("4_guides")
+
+[node name="ClearPanel" type="Panel" parent="."]
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 1032.0
+offset_bottom = 400.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Title" type="Label" parent="ClearPanel"]
+offset_left = 48.0
+offset_top = 28.0
+offset_right = 940.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 64
+text = "Panel scene"
+
+[node name="Body" type="Label" parent="ClearPanel"]
+offset_left = 48.0
+offset_top = 116.0
+offset_right = 940.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.78, 0.72, 0.9, 1)
+theme_override_font_sizes/font_size = 48
+text = "You got here because the panel top was clear of the status bar. Build your next screen in scenes/panel.tscn."
+autowrap_mode = 3
+
+[node name="StatusBar" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+color = Color(0.07, 0.05, 0.12, 1)
+script = ExtResource("3_strip")
+
+[node name="Clock" type="Label" parent="StatusBar"]
+offset_left = 32.0
+offset_top = 2.0
+offset_right = 200.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 40
+text = "12:00"
+
+[node name="StepsCard" type="Panel" parent="."]
+offset_left = 48.0
+offset_top = 460.0
+offset_right = 1032.0
+offset_bottom = 1080.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("Style_card")
+
+[node name="Title" type="Label" parent="StepsCard"]
+offset_left = 44.0
+offset_top = 28.0
+offset_right = 940.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.82, 0.55, 0.96, 1)
+theme_override_font_sizes/font_size = 64
+text = "Next steps"
+
+[node name="Body" type="Label" parent="StepsCard"]
+offset_left = 44.0
+offset_top = 110.0
+offset_right = 940.0
+offset_bottom = 770.0
+theme_override_font_sizes/font_size = 48
+text = "1. Add your controls under the status bar, never under it.
+
+2. Keep bar_clear in scripts/rules.gd as the gate, and add a test in tests/gdscript/test_loop.gd for each new reject.
+
+3. Escape pauses here too."
+autowrap_mode = 3
+
+[node name="SafeTag" type="Label" parent="."]
+offset_left = 64.0
+offset_top = 1820.0
+offset_right = 1016.0
+offset_bottom = 1866.0
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.68, 0.25, 0.87, 1)
+theme_override_font_sizes/font_size = 32
+text = "dashed line: safe area (48 px margins)"
+
+[node name="MadeWith" type="Label" parent="."]
+offset_left = 48.0
+offset_top = 1740.0
+offset_right = 1032.0
+offset_bottom = 1800.0
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.6, 0.55, 0.72, 1)
+theme_override_font_sizes/font_size = 40
+text = "Made with Blazium"
+horizontal_alignment = 1
+
+[node name="NavBar" type="ColorRect" parent="."]
+offset_top = 1872.0
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+color = Color(0.07, 0.05, 0.12, 1)
+
+[node name="Pill" type="Panel" parent="NavBar"]
+offset_left = 420.0
+offset_top = 18.0
+offset_right = 660.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_pill")
+
+[node name="Veil" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("5_veil")
+
+[node name="Shade" type="Panel" parent="Veil"]
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("Style_veil")
+
+[node name="Words" type="Label" parent="Veil/Shade"]
+offset_top = 860.0
+offset_right = 1080.0
+offset_bottom = 1060.0
+theme_override_font_sizes/font_size = 80
+text = "Paused
+Esc to resume"
+horizontal_alignment = 1
